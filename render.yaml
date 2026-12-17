@@ -1,0 +1,24 @@
+# Render blueprint: deploys the AI server (server/) as a web service.
+# In Render: New → Blueprint → pick this repository. Then fill in the secret values.
+services:
+  - type: web
+    name: workout-rpg-ai
+    runtime: docker
+    rootDir: server
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_KEY
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: MODEL_CHAT
+        value: claude-haiku-5-5
+      - key: MODEL_MEAL
+        value: claude-haiku-5-5
+      - key: DAILY_LIMIT
+        value: "50"
+      - key: DAILY_BUDGET_USD
+        value: "3"
